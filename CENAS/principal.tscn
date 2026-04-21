@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bb62qly5y4j3d"]
+
+[ext_resource type="Script" uid="uid://dvj27sx6lswgs" path="res://CODIGOS/principal.gd" id="1_cs5x3"]
+[ext_resource type="PackedScene" uid="uid://cm8grgumpydri" path="res://CENAS/cenario.tscn" id="1_vcemw"]
+[ext_resource type="PackedScene" uid="uid://ccc2ieb3xnpeq" path="res://PERSONAGEM/personagem.tscn" id="2_04n6r"]
+[ext_resource type="Script" uid="uid://8tk8nbevtlql" path="res://CODIGOS/semente.gd" id="3_aediv"]
+[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/Crop_Spritesheet.png" id="3_qgm5j"]
+[ext_resource type="Script" uid="uid://bliqbe03joox6" path="res://CODIGOS/info.gd" id="5_24j68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aediv"]
+size = Vector2(16.52, 15.46875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs5x3"]
+size = Vector2(48, 64)
+
+[node name="principal" type="Node2D" unique_id=365668527]
+script = ExtResource("1_cs5x3")
+
+[node name="cenario" parent="." unique_id=327438794 instance=ExtResource("1_vcemw")]
+
+[node name="Personagem" parent="." unique_id=1561854357 groups=["personagem"] instance=ExtResource("2_04n6r")]
+z_index = 3
+position = Vector2(522, 335)
+
+[node name="Camera2D" type="Camera2D" parent="Personagem" unique_id=2132631293]
+zoom = Vector2(4, 4)
+
+[node name="milho" type="Sprite2D" parent="Personagem" unique_id=2008136779]
+position = Vector2(0, -18)
+texture = ExtResource("3_qgm5j")
+hframes = 12
+vframes = 10
+frame = 108
+
+[node name="tomate" type="Sprite2D" parent="Personagem" unique_id=2008813267]
+position = Vector2(0, -18)
+texture = ExtResource("3_qgm5j")
+hframes = 12
+vframes = 10
+frame = 24
+
+[node name="itens_coletaveis" type="Node" parent="." unique_id=1760339808]
+
+[node name="semente" type="Area2D" parent="itens_coletaveis" unique_id=759325475]
+position = Vector2(529, 371)
+script = ExtResource("3_aediv")
+
+[node name="Sprite2D" type="Sprite2D" parent="itens_coletaveis/semente" unique_id=1558926184]
+position = Vector2(0.25, 0)
+scale = Vector2(1.0263158, 1)
+texture = ExtResource("3_qgm5j")
+hframes = 12
+vframes = 10
+frame = 29
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="itens_coletaveis/semente" unique_id=846350838]
+shape = SubResource("RectangleShape2D_aediv")
+
+[node name="segura_info" type="CanvasLayer" parent="." unique_id=1482962178]
+script = ExtResource("5_24j68")
+
+[node name="area_de_plantio" type="Node" parent="." unique_id=1357136099]
+
+[node name="Area2D" type="Area2D" parent="area_de_plantio" unique_id=370732487]
+
+[node name="area_de_plantar" type="CollisionShape2D" parent="area_de_plantio/Area2D" unique_id=1463520283]
+position = Vector2(464, 312)
+shape = SubResource("RectangleShape2D_cs5x3")
+
+[connection signal="body_entered" from="itens_coletaveis/semente" to="itens_coletaveis/semente" method="_on_body_entered"]
+[connection signal="body_exited" from="itens_coletaveis/semente" to="itens_coletaveis/semente" method="_on_body_exited"]
+[connection signal="body_entered" from="area_de_plantio/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="area_de_plantio/Area2D" to="." method="_on_area_2d_body_exited"]
