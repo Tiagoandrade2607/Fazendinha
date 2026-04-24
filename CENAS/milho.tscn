@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://v83msl33q34g"]
 
 [ext_resource type="Script" uid="uid://oyl0nq8ybtut" path="res://CODIGOS/milho.gd" id="1_bnkp6"]
-[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/Crop_Spritesheet.png" id="1_p0d0m"]
+[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/SEMENTES/Crop_Spritesheet.png" id="1_p0d0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bnkp6"]
 size = Vector2(16, 16)
@@ -66,3 +66,6 @@ shape = SubResource("RectangleShape2D_bnkp6")
 sprite_frames = SubResource("SpriteFrames_wklh3")
 animation = &"milho"
 frame_progress = 0.5489822
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
