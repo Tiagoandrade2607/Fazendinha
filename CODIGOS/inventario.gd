@@ -1,13 +1,10 @@
 extends Node2D
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	$tomate/qtd_tomate.text =str(Dados.tomate)
 	$semente_tomate/qtd_semente_tomate.text =str(Dados.semente_tomate)
 	if Dados.semente_tomate <= 0:
@@ -18,3 +15,14 @@ func _process(delta: float) -> void:
 		$tomate.hide()
 	if Dados.tomate >= 1:
 		$tomate.show()
+		
+	$milho/qtd_milho.text =str(Dados.milho)
+	$semente_milho/qtd_semente_milho.text =str(Dados.semente_milho)
+	if Dados.semente_milho <= 0:
+		$semente_milho.hide()
+	if Dados.semente_milho >= 1:
+		$semente_milho.show()
+	if Dados.milho <= 0:
+		$milho.hide()
+	if Dados.milho >= 1:
+		$milho.show()
