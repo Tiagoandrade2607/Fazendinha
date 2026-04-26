@@ -360,31 +360,31 @@ position = Vector2(-0.54, -5.275)
 tile_map_data = PackedByteArray("AAABAAEAAAABAAgAAAABAAIAAAABAAkAAAACAAEAAAACAAgAAAACAAIAAAACAAkAAAA=")
 tile_set = SubResource("TileSet_mwdoi")
 
-[node name="camada8_detalhes" type="TileMapLayer" parent="." unique_id=307694708]
+[node name="camada3_detalhes" type="TileMapLayer" parent="." unique_id=307694708]
 position = Vector2(19.935, 2.12)
 tile_map_data = PackedByteArray("AAAGAAEAAAAJAAYAAAAGAAIAAAAJAAcAAAAHAAEAAAAKAAYAAAAHAAIAAAAKAAcAAAAFAAEAAAAIAAYAAAAFAAIAAAAIAAcAAAA=")
 tile_set = SubResource("TileSet_bjny1")
 
-[node name="camada3_detalhes" type="TileMapLayer" parent="." unique_id=1305720558]
+[node name="camada4_detalhes" type="TileMapLayer" parent="." unique_id=1305720558]
 position = Vector2(0, -2.945)
 tile_map_data = PackedByteArray("AAAEAAMAAAAFAAcAAAAFAAMAAAAFAAcAAAA=")
 tile_set = SubResource("TileSet_mwdoi")
 
-[node name="camada4_detalhes" type="TileMapLayer" parent="." unique_id=1033820405]
+[node name="camada5_detalhes" type="TileMapLayer" parent="." unique_id=1033820405]
 position = Vector2(2.64, -7.765)
 tile_map_data = PackedByteArray("AAAGAAEAAAAFAAgAAAAGAAIAAAAFAAkAAAAHAAEAAAAGAAgAAAAHAAIAAAAGAAkAAAAIAAEAAAAHAAgAAAAIAAIAAAAHAAkAAAA=")
 tile_set = SubResource("TileSet_mwdoi")
 
-[node name="camada5_detalhes" type="TileMapLayer" parent="." unique_id=51127609]
+[node name="camada6_detalhes" type="TileMapLayer" parent="." unique_id=51127609]
 tile_map_data = PackedByteArray("AAAEAAMAAAADAAYAAAAEAAQAAAADAAcAAAAFAAMAAAAEAAYAAAAFAAQAAAAEAAcAAAAEAAkAAAAIAAUAAAAFAAkAAAAJAAUAAAA=")
 tile_set = SubResource("TileSet_mwdoi")
 
-[node name="camada6_detalhes" type="TileMapLayer" parent="." unique_id=1400911381]
+[node name="camada7_detalhes" type="TileMapLayer" parent="." unique_id=1400911381]
 position = Vector2(3.265, -7.065)
 tile_map_data = PackedByteArray("AAACAAEAAAAGAAcAAAAFAAEAAAAGAAcAAAAIAAMAAAADAAgAAAAIAAQAAAADAAkAAAA=")
 tile_set = SubResource("TileSet_8pfiy")
 
-[node name="camada7_detalhes" type="TileMapLayer" parent="." unique_id=153130739]
+[node name="camada8_detalhes" type="TileMapLayer" parent="." unique_id=153130739]
 position = Vector2(3.795, 2.455)
 tile_map_data = PackedByteArray("AAACAAAAAAAEAAkAAAAFAAAAAAAEAAgAAAA=")
 tile_set = SubResource("TileSet_bjny1")
