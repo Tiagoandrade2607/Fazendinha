@@ -6,21 +6,28 @@ var grid_size:int = 16
 var pode_plantar:bool = false
 
 #mudar o que ira plantar
-var itens := ["tomate","milho","nada_selecionado"]
+var itens := ["nada_selecionado","tomate","milho"]
 var index := 0
-var item_atual := ""
+var item_atual := "nada_selecionado"
 
 func _ready() -> void:
 	
-	$ovo.hide()
-	
+	$"musica e sons/tema_principal".play()
 	$segura_info/Dialogo.hide()
 	$segura_info/dialogos.hide()
 	$Personagem/interacao.visible = false
 	$Personagem/tomate.visible = false
 	$Personagem/milho.visible = false
 	
-	await get_tree().create_timer(5.0).timeout
+	var aleatorio = randi_range(1,3)
+
+	if aleatorio == 1:
+		$ovo.position=Vector2(509,333)
+	if aleatorio == 2:
+		$ovo.position=Vector2(497,369)
+	if aleatorio == 3:
+		$ovo.position=Vector2(440,335)
+		
 	$ovo.show()
 
 func _process(delta: float) -> void:
@@ -61,11 +68,12 @@ func _input(event: InputEvent) -> void:
 			$Personagem/milho.visible = false
 			$Personagem/tomate.visible = false
 			
+#DENTRO DA AREA DE PLANTIO	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("personagem"):
 		pode_plantar = true
 
-
+#FORA DA AREA DE PLANTIO
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("personagem"):
 		pode_plantar = false

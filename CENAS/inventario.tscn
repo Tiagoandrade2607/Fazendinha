@@ -2,85 +2,120 @@
 
 [ext_resource type="Texture2D" uid="uid://bn657ify0ejac" path="res://IMAGENS/SPRITE_CRIADO/ui_inventario.png" id="1_bn3b4"]
 [ext_resource type="Script" uid="uid://dhhipbv0jbh45" path="res://CODIGOS/inventario.gd" id="1_o48xd"]
+[ext_resource type="Texture2D" uid="uid://gfnx1bcevvyw" path="res://IMAGENS/SEMENTES/semente_tomate.png" id="3_q0ffb"]
 [ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/SEMENTES/Crop_Spritesheet.png" id="3_wo68k"]
 [ext_resource type="FontFile" uid="uid://b0f02va2ecknw" path="res://FONTE/Minecraft.ttf" id="4_wo68k"]
+[ext_resource type="Texture2D" uid="uid://dan4qob1opkm4" path="res://IMAGENS/SEMENTES/semente_milho.png" id="6_x56b6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q0ffb"]
+font = ExtResource("4_wo68k")
+font_size = 283
 
 [sub_resource type="LabelSettings" id="LabelSettings_wo68k"]
 font = ExtResource("4_wo68k")
-font_size = 6
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_x56b6"]
+font = ExtResource("4_wo68k")
+font_size = 261
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wo68k"]
+size = Vector2(44, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4klnw"]
+size = Vector2(45.75, 45.5)
 
 [node name="inventario" type="Node2D" unique_id=1712879868]
 script = ExtResource("1_o48xd")
 
 [node name="UiInventario" type="Sprite2D" parent="." unique_id=1634932431]
-position = Vector2(577, 504.99997)
-scale = Vector2(3.7794127, 3.7794123)
+position = Vector2(576, 500)
+scale = Vector2(4, 4)
 texture = ExtResource("1_bn3b4")
 
+[node name="semente_tomate" type="Sprite2D" parent="." unique_id=685111853]
+position = Vector2(437.00003, 431.00003)
+scale = Vector2(0.09375012, 0.08383166)
+texture = ExtResource("3_q0ffb")
+
+[node name="qtd_semente_tomate" type="Label" parent="semente_tomate" unique_id=1625029605]
+offset_left = -234.66672
+offset_top = 119.286316
+offset_right = -64.0007
+offset_bottom = 403.28632
+text = "1"
+label_settings = SubResource("LabelSettings_q0ffb")
+
 [node name="tomate" type="Sprite2D" parent="." unique_id=1884154715]
-position = Vector2(511, 441)
-scale = Vector2(3.78, 3.7500021)
+position = Vector2(504, 430)
+scale = Vector2(2.91375, 2.8906267)
 texture = ExtResource("3_wo68k")
 hframes = 12
 vframes = 10
 frame = 24
 
 [node name="qtd_tomate" type="Label" parent="tomate" unique_id=1268194540]
-offset_left = -4.2328005
-offset_top = 2.116403
-offset_right = 5.7671995
-offset_bottom = 9.116404
+offset_left = -6.864006
+offset_top = 3.8054028
+offset_right = -2.864006
+offset_bottom = 14.805403
 theme_override_font_sizes/font_size = 7
-text = "999"
+text = "1"
 label_settings = SubResource("LabelSettings_wo68k")
+metadata/_edit_use_anchors_ = true
+
+[node name="semente_milho" type="Sprite2D" parent="." unique_id=735517109]
+position = Vector2(572.99994, 432.00003)
+scale = Vector2(0.09701714, 0.09148899)
+texture = ExtResource("6_x56b6")
+
+[node name="qtd_semente_milho" type="Label" parent="semente_milho" unique_id=880785301]
+offset_left = -226.7633
+offset_top = 98.37232
+offset_right = -84.763306
+offset_bottom = 422.3723
+text = "1"
+label_settings = SubResource("LabelSettings_x56b6")
 
 [node name="milho" type="Sprite2D" parent="." unique_id=1047890988]
-position = Vector2(640, 440)
-scale = Vector2(3.78, 3.78)
+position = Vector2(640.69, 430.68997)
+scale = Vector2(2.7887444, 2.7887444)
 texture = ExtResource("3_wo68k")
 hframes = 12
 vframes = 10
 frame = 108
 
 [node name="qtd_milho" type="Label" parent="milho" unique_id=241403974]
-offset_left = -3.9682503
-offset_top = 1.5873027
-offset_right = 6.0317497
-offset_bottom = 8.587303
+offset_left = -7.7777057
+offset_top = 2.9798484
+offset_right = -3.7777057
+offset_bottom = 13.979849
 theme_override_font_sizes/font_size = 7
-text = "999"
+text = "1"
 label_settings = SubResource("LabelSettings_wo68k")
+metadata/_edit_use_anchors_ = true
 
-[node name="semente_tomate" type="Sprite2D" parent="." unique_id=685111853]
-position = Vector2(447.12, 440.62)
-scale = Vector2(3.89, 3.702499)
-texture = ExtResource("3_wo68k")
-hframes = 12
-vframes = 10
-frame = 29
+[node name="mostrar_nome_semente_tomate" type="Area2D" parent="." unique_id=156599523]
 
-[node name="qtd_semente_tomate" type="Label" parent="semente_tomate" unique_id=970741251]
-offset_left = -4.2328033
-offset_top = 2.1164048
-offset_right = 5.7671967
-offset_bottom = 9.116405
-theme_override_font_sizes/font_size = 7
-text = "999"
-label_settings = SubResource("LabelSettings_wo68k")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mostrar_nome_semente_tomate" unique_id=2099426215]
+position = Vector2(437, 431)
+shape = SubResource("RectangleShape2D_wo68k")
 
-[node name="semente_milho" type="Sprite2D" parent="." unique_id=735517109]
-position = Vector2(576, 440)
-scale = Vector2(3.78, 3.78)
-texture = ExtResource("3_wo68k")
-hframes = 12
-vframes = 10
-frame = 113
+[node name="mostrar_nome_semente_milho" type="Area2D" parent="." unique_id=1393180184]
 
-[node name="qtd_semente_milho" type="Label" parent="semente_milho" unique_id=898766727]
-offset_left = -4.232807
-offset_top = 2.1164021
-offset_right = 5.767193
-offset_bottom = 9.116402
-theme_override_font_sizes/font_size = 7
-text = "999"
-label_settings = SubResource("LabelSettings_wo68k")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mostrar_nome_semente_milho" unique_id=425190866]
+position = Vector2(574, 432)
+shape = SubResource("RectangleShape2D_4klnw")
+
+[node name="mostra_mouse_em_cima" type="Label" parent="." unique_id=1253985326]
+offset_left = 478.0
+offset_top = 263.0
+offset_right = 643.0
+offset_bottom = 291.0
+theme_override_font_sizes/font_size = 20
+text = "muda para outro"
+
+[connection signal="mouse_entered" from="mostrar_nome_semente_tomate" to="." method="_on_mostrar_nome_semente_tomate_mouse_entered"]
+[connection signal="mouse_exited" from="mostrar_nome_semente_tomate" to="." method="_on_mostrar_nome_semente_tomate_mouse_exited"]
+[connection signal="mouse_entered" from="mostrar_nome_semente_milho" to="." method="_on_mostrar_nome_semente_milho_mouse_entered"]
+[connection signal="mouse_exited" from="mostrar_nome_semente_milho" to="." method="_on_mostrar_nome_semente_milho_mouse_exited"]
