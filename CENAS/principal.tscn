@@ -506,7 +506,7 @@ scale = Vector2(1.03, 1.03)
 shape = SubResource("RectangleShape2D_pywam")
 
 [node name="bau_simples" type="Area2D" parent="interagir" unique_id=453895329]
-position = Vector2(240, 40)
+position = Vector2(229, 41)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/bau_simples" unique_id=1758971397]
 position = Vector2(0, 15)
@@ -549,6 +549,7 @@ texture = ExtResource("14_gy5io")
 
 [node name="npc_loja" type="Area2D" parent="interagir" unique_id=1677842792]
 z_index = 2
+position = Vector2(-9, 1)
 
 [node name="anima_npc" type="AnimatedSprite2D" parent="interagir/npc_loja" unique_id=1563195910]
 position = Vector2(498.00003, 213.00002)
