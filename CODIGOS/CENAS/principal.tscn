@@ -1,0 +1,862 @@
+[gd_scene format=3 uid="uid://bb62qly5y4j3d"]
+
+[ext_resource type="Script" uid="uid://dvj27sx6lswgs" path="res://CODIGOS/principal.gd" id="1_cs5x3"]
+[ext_resource type="PackedScene" uid="uid://cm8grgumpydri" path="res://CENAS/cenario.tscn" id="1_vcemw"]
+[ext_resource type="PackedScene" uid="uid://ccc2ieb3xnpeq" path="res://CENAS/personagem.tscn" id="2_04n6r"]
+[ext_resource type="Script" uid="uid://8tk8nbevtlql" path="res://CODIGOS/semente_tomate.gd" id="3_aediv"]
+[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/SEMENTES/Crop_Spritesheet.png" id="3_qgm5j"]
+[ext_resource type="Script" uid="uid://bliqbe03joox6" path="res://CODIGOS/info.gd" id="5_24j68"]
+[ext_resource type="Texture2D" uid="uid://bk17i6old3ue6" path="res://IMAGENS/SPRITE_CRIADO/interacao.png" id="5_scsve"]
+[ext_resource type="Script" uid="uid://lrh77sxe1rgm" path="res://CODIGOS/semente_milho.gd" id="6_t838t"]
+[ext_resource type="Texture2D" uid="uid://cuc6pcmdvioyx" path="res://IMAGENS/SPRITE_CRIADO/dialogo.png" id="9_2xbyw"]
+[ext_resource type="Texture2D" uid="uid://bugpu8ul5rj7v" path="res://IMAGENS/SPRITE_CRIADO/aperte.png" id="11_uqjx7"]
+[ext_resource type="Script" uid="uid://c0k607s8cp8ps" path="res://CODIGOS/interagir.gd" id="12_hlqwp"]
+[ext_resource type="PackedScene" uid="uid://cqeklqff3aj20" path="res://CENAS/casa_dentro.tscn" id="13_e35e7"]
+[ext_resource type="Texture2D" uid="uid://pa2x1k5yqt3s" path="res://IMAGENS/CHAVES/key_small1.png" id="13_ou24g"]
+[ext_resource type="Texture2D" uid="uid://dlhgy5ypdocxi" path="res://IMAGENS/BAU/free_chests.png" id="13_pywam"]
+[ext_resource type="Texture2D" uid="uid://deryv88qno1j6" path="res://IMAGENS/CHAVES/key_verde_small3.png" id="14_gy5io"]
+[ext_resource type="Script" uid="uid://6qlcjm7l0c81" path="res://CODIGOS/segundo_inventario.gd" id="15_ou24g"]
+[ext_resource type="Texture2D" uid="uid://bn657ify0ejac" path="res://IMAGENS/SPRITE_CRIADO/ui_inventario.png" id="15_ui3ah"]
+[ext_resource type="Texture2D" uid="uid://c36v3dr6o3w5u" path="res://PERSONAGEM/paradal1.png" id="16_q5mr0"]
+[ext_resource type="Texture2D" uid="uid://wlmgk16idawr" path="res://PERSONAGEM/paradal2.png" id="17_cdv7w"]
+[ext_resource type="Texture2D" uid="uid://bult0mauul7i5" path="res://IMAGENS/MERCADO/comercio.png" id="18_cdv7w"]
+[ext_resource type="Texture2D" uid="uid://b5egk3aw6npxs" path="res://IMAGENS/SPRITE_CRIADO/balao_item.png" id="18_hqn3a"]
+[ext_resource type="Texture2D" uid="uid://bjkjpy11216bn" path="res://IMAGENS/ANIMAIS/Chicken.png" id="18_rv3ss"]
+[ext_resource type="Script" uid="uid://bm3g8ib27agcc" path="res://CODIGOS/galinha.gd" id="18_xwt5j"]
+[ext_resource type="Texture2D" uid="uid://bykrqx3yicb4j" path="res://IMAGENS/MERCADO/free_coin.png" id="19_g13nu"]
+[ext_resource type="FontFile" uid="uid://b0f02va2ecknw" path="res://FONTE/Minecraft.ttf" id="19_ul2qe"]
+[ext_resource type="Texture2D" uid="uid://2d6854smusq8" path="res://IMAGENS/ANIMAIS/Icons.png" id="20_jeh0s"]
+[ext_resource type="Texture2D" uid="uid://dan4qob1opkm4" path="res://IMAGENS/SEMENTES/semente_milho.png" id="20_q65e7"]
+[ext_resource type="Texture2D" uid="uid://gfnx1bcevvyw" path="res://IMAGENS/SEMENTES/semente_tomate.png" id="21_heppl"]
+[ext_resource type="Texture2D" uid="uid://b2fppo2iy3p2w" path="res://IMAGENS/CHAVES/key_big.png" id="21_ier2o"]
+[ext_resource type="Texture2D" uid="uid://5lkvwbvor6rj" path="res://IMAGENS/SEMENTES/tomate.png" id="21_q65e7"]
+[ext_resource type="Texture2D" uid="uid://kagy3bu3b87y" path="res://IMAGENS/SEMENTES/milho.png" id="23_w2me6"]
+[ext_resource type="AudioStream" uid="uid://bv1oi11417ivg" path="res://MUSICAS/musica_tema.wav" id="32_it4r8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xbyw"]
+atlas = ExtResource("5_scsve")
+region = Rect2(0, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_conlv"]
+atlas = ExtResource("5_scsve")
+region = Rect2(18, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqjx7"]
+atlas = ExtResource("5_scsve")
+region = Rect2(0, 16, 18, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hlqwp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xbyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_conlv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqjx7")
+}],
+"loop": true,
+"name": &"interrogacao",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aediv"]
+size = Vector2(16.52, 15.46875)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlqwp"]
+atlas = ExtResource("11_uqjx7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e35e7"]
+atlas = ExtResource("11_uqjx7")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pywam"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlqwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e35e7")
+}],
+"loop": true,
+"name": &"botao_aperte",
+"speed": 7.5
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ul2qe"]
+font = ExtResource("19_ul2qe")
+font_size = 41
+font_color = Color(0.5882353, 0.29411766, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs5x3"]
+size = Vector2(53, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uqjx7"]
+size = Vector2(18, 18.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2me6"]
+size = Vector2(13, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e35e7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pywam"]
+size = Vector2(31.067978, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ui3ah"]
+size = Vector2(16, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ou24g"]
+atlas = ExtResource("13_pywam")
+region = Rect2(36, 0, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy5io"]
+atlas = ExtResource("13_pywam")
+region = Rect2(36, 32, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv3ss"]
+atlas = ExtResource("13_pywam")
+region = Rect2(36, 64, 18, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwt5j"]
+atlas = ExtResource("13_pywam")
+region = Rect2(36, 96, 18, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jeh0s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ou24g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy5io")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv3ss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwt5j")
+}],
+"loop": false,
+"name": &"bau",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqn3a"]
+size = Vector2(16, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ou24g"]
+size = Vector2(15, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rv3ss"]
+size = Vector2(14.999924, 23.232498)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g13nu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_q5mr0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_cdv7w")
+}],
+"loop": true,
+"name": &"npc",
+"speed": 2.5
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_llmat"]
+size = Vector2(11, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5mr0"]
+size = Vector2(9.999996, 18.005005)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cdv7w"]
+font = ExtResource("19_ul2qe")
+font_size = 45
+font_color = Color(1, 1, 0, 0.59607846)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heppl"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2me6"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it4r8"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sx2ln"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isphl"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj7ks"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3gbg"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1kxlf"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2t1q"]
+atlas = ExtResource("19_g13nu")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_amids"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_heppl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2me6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it4r8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sx2ln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isphl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj7ks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3gbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kxlf")
+}, {
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_t2t1q")
+}],
+"loop": true,
+"name": &"dinheiro",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q65e7"]
+font = ExtResource("19_ul2qe")
+font_size = 14
+font_color = Color(0.95686275, 0.91764706, 0.8352941, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w2me6"]
+font = ExtResource("19_ul2qe")
+font_size = 14
+font_color = Color(0.95686275, 0.91764706, 0.8352941, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeh0s"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(0, 15, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqn3a"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(15, 15, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ul2qe"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(30, 15, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6o74"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(45, 15, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ier2o"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(60, 15, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5mr0"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(75, 15, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdv7w"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g13nu"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(15, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llmat"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q65e7"]
+atlas = ExtResource("18_rv3ss")
+region = Rect2(45, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cdv7w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeh0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqn3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ul2qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6o74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ier2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5mr0")
+}],
+"loop": true,
+"name": &"andando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdv7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g13nu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llmat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q65e7")
+}],
+"loop": true,
+"name": &"parada",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xwt5j"]
+radius = 5.51
+height = 12.17
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqn3a"]
+radius = 6.52
+height = 13.04
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ou24g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_ui3ah")
+}],
+"loop": true,
+"name": &"inventario",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ou24g"]
+font = ExtResource("19_ul2qe")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6o74"]
+font = ExtResource("19_ul2qe")
+font_size = 30
+
+[node name="principal" type="Node2D" unique_id=365668527]
+script = ExtResource("1_cs5x3")
+
+[node name="cenario" parent="." unique_id=327438794 instance=ExtResource("1_vcemw")]
+
+[node name="local_fora_casa" type="RayCast2D" parent="cenario" unique_id=1769380662]
+position = Vector2(311, 245)
+
+[node name="Personagem" parent="." unique_id=1561854357 groups=["personagem"] instance=ExtResource("2_04n6r")]
+z_index = 3
+position = Vector2(280, 267)
+
+[node name="Camera2D" type="Camera2D" parent="Personagem" unique_id=2132631293]
+zoom = Vector2(3, 3)
+
+[node name="milho" type="Sprite2D" parent="Personagem" unique_id=2008136779]
+position = Vector2(0, -17)
+scale = Vector2(0.026, 0.026)
+texture = ExtResource("20_q65e7")
+
+[node name="tomate" type="Sprite2D" parent="Personagem" unique_id=2008813267]
+position = Vector2(7.3313713e-06, -17.000006)
+scale = Vector2(0.02567535, 0.024428824)
+texture = ExtResource("21_heppl")
+
+[node name="interacao" type="AnimatedSprite2D" parent="Personagem" unique_id=1130458630]
+position = Vector2(0, -14)
+sprite_frames = SubResource("SpriteFrames_hlqwp")
+animation = &"interrogacao"
+autoplay = "interrogacao"
+frame_progress = 0.64529926
+
+[node name="itens_coletaveis" type="Node" parent="." unique_id=1760339808]
+
+[node name="semente" type="Area2D" parent="itens_coletaveis" unique_id=759325475]
+position = Vector2(283, 324)
+script = ExtResource("3_aediv")
+
+[node name="Sprite2D" type="Sprite2D" parent="itens_coletaveis/semente" unique_id=1558926184]
+position = Vector2(0.25, 0)
+scale = Vector2(1.0263158, 1)
+texture = ExtResource("3_qgm5j")
+hframes = 12
+vframes = 10
+frame = 29
+
+[node name="semente_tomate" type="CollisionShape2D" parent="itens_coletaveis/semente" unique_id=846350838]
+shape = SubResource("RectangleShape2D_aediv")
+
+[node name="semente_milho" type="Area2D" parent="itens_coletaveis" unique_id=1067538199]
+position = Vector2(301, 324)
+script = ExtResource("6_t838t")
+
+[node name="Sprite2D" type="Sprite2D" parent="itens_coletaveis/semente_milho" unique_id=649430314]
+position = Vector2(0.25, 0)
+scale = Vector2(1.0263158, 1)
+texture = ExtResource("3_qgm5j")
+hframes = 12
+vframes = 10
+frame = 113
+
+[node name="semente_milho" type="CollisionShape2D" parent="itens_coletaveis/semente_milho" unique_id=1435784389]
+shape = SubResource("RectangleShape2D_aediv")
+
+[node name="segura_info" type="CanvasLayer" parent="." unique_id=1482962178]
+script = ExtResource("5_24j68")
+
+[node name="Dialogo" type="Sprite2D" parent="segura_info" unique_id=1749681278]
+position = Vector2(408, 504)
+scale = Vector2(1.7400001, 1.74)
+texture = ExtResource("9_2xbyw")
+
+[node name="botao_aperte" type="AnimatedSprite2D" parent="segura_info/Dialogo" unique_id=951042176]
+position = Vector2(199.99994, 43.103455)
+scale = Vector2(2.550288, 2.5502882)
+sprite_frames = SubResource("SpriteFrames_pywam")
+animation = &"botao_aperte"
+autoplay = "botao_aperte"
+frame = 1
+frame_progress = 0.21943563
+
+[node name="dialogos" type="Label" parent="segura_info" unique_id=348819369]
+anchors_preset = -1
+anchor_top = -0.015432099
+anchor_bottom = -0.015432099
+offset_left = 48.0
+offset_top = 408.0
+offset_right = 784.0
+offset_bottom = 587.0
+theme_override_colors/font_color = Color(0.5882353, 0.29411766, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5882353, 0.29411766, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla Bla bla "
+label_settings = SubResource("LabelSettings_ul2qe")
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="area_de_plantio" type="Node" parent="." unique_id=1357136099]
+
+[node name="Area2D" type="Area2D" parent="area_de_plantio" unique_id=370732487]
+position = Vector2(208, 264)
+
+[node name="area_de_plantar" type="CollisionShape2D" parent="area_de_plantio/Area2D" unique_id=1463520283]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_cs5x3")
+
+[node name="interagir" type="Node" parent="." unique_id=804566410]
+script = ExtResource("12_hlqwp")
+
+[node name="placa" type="Area2D" parent="interagir" unique_id=1931343377 groups=["personagem"]]
+position = Vector2(184, 313)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/placa" unique_id=808942334]
+shape = SubResource("RectangleShape2D_uqjx7")
+
+[node name="caixa_correio" type="Area2D" parent="interagir" unique_id=739285071]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/caixa_correio" unique_id=440188926]
+position = Vector2(280, 232)
+shape = SubResource("RectangleShape2D_w2me6")
+
+[node name="porta_casa" type="Area2D" parent="interagir" unique_id=778520030]
+position = Vector2(311.505, 232)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/porta_casa" unique_id=1572815141]
+position = Vector2(-7.6293945e-06, -2.861023e-06)
+shape = SubResource("RectangleShape2D_e35e7")
+
+[node name="porta_saindo_casa" type="Area2D" parent="interagir" unique_id=867917174]
+position = Vector2(1606, 318)
+scale = Vector2(1.03, 1.03)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/porta_saindo_casa" unique_id=868579337]
+shape = SubResource("RectangleShape2D_pywam")
+
+[node name="bau_simples" type="Area2D" parent="interagir" unique_id=453895329]
+position = Vector2(229, 41)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/bau_simples" unique_id=1758971397]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_ui3ah")
+
+[node name="anima_bau" type="AnimatedSprite2D" parent="interagir/bau_simples" unique_id=526999649]
+sprite_frames = SubResource("SpriteFrames_jeh0s")
+animation = &"bau"
+frame = 3
+frame_progress = 1.0
+
+[node name="parede_bau" type="StaticBody2D" parent="interagir/bau_simples" unique_id=827552988]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/bau_simples/parede_bau" unique_id=809089704]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_hqn3a")
+
+[node name="chave_casa" type="Area2D" parent="interagir" unique_id=1650987016]
+z_index = -1
+position = Vector2(432, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/chave_casa" unique_id=1825153539]
+position = Vector2(0.5, 6)
+shape = SubResource("RectangleShape2D_ou24g")
+
+[node name="chave" type="Sprite2D" parent="interagir/chave_casa" unique_id=381550068]
+texture = ExtResource("13_ou24g")
+
+[node name="chave_bau" type="Area2D" parent="interagir" unique_id=2056765629]
+position = Vector2(472, 217)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/chave_bau" unique_id=947354318]
+position = Vector2(0, 2.085)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("RectangleShape2D_rv3ss")
+
+[node name="chave" type="Sprite2D" parent="interagir/chave_bau" unique_id=1766769472]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("14_gy5io")
+
+[node name="npc_loja" type="Area2D" parent="interagir" unique_id=1677842792]
+z_index = 2
+position = Vector2(-9, 1)
+
+[node name="anima_npc" type="AnimatedSprite2D" parent="interagir/npc_loja" unique_id=1563195910]
+position = Vector2(498.00003, 213.00002)
+scale = Vector2(0.69230664, 0.68333346)
+sprite_frames = SubResource("SpriteFrames_g13nu")
+animation = &"npc"
+autoplay = "npc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/npc_loja" unique_id=465320657]
+position = Vector2(499.015, 214)
+shape = SubResource("RectangleShape2D_llmat")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="interagir/npc_loja" unique_id=410434489]
+position = Vector2(498.85, 213.995)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interagir/npc_loja/StaticBody2D" unique_id=1817036023]
+position = Vector2(0.1499939, -0.871994)
+shape = SubResource("RectangleShape2D_q5mr0")
+
+[node name="loja" type="CanvasLayer" parent="interagir/npc_loja" unique_id=2021380341]
+
+[node name="Comercio" type="Sprite2D" parent="interagir/npc_loja/loja" unique_id=1209383319]
+position = Vector2(576, 313)
+scale = Vector2(2.08, 2.08)
+texture = ExtResource("18_cdv7w")
+
+[node name="mostra_dinheiro" type="Label" parent="interagir/npc_loja/loja" unique_id=1013801267]
+offset_left = 467.0
+offset_top = 532.0
+offset_right = 774.0
+offset_bottom = 578.0
+text = "100"
+label_settings = SubResource("LabelSettings_cdv7w")
+metadata/_edit_use_anchors_ = true
+
+[node name="img_dinheiro" type="AnimatedSprite2D" parent="interagir/npc_loja/loja" unique_id=691700267]
+position = Vector2(419, 548)
+scale = Vector2(4.1562495, 4.1562495)
+sprite_frames = SubResource("SpriteFrames_amids")
+animation = &"dinheiro"
+autoplay = "dinheiro"
+
+[node name="SementeTomate" type="Sprite2D" parent="interagir/npc_loja/loja" unique_id=940589126]
+position = Vector2(462, 196)
+scale = Vector2(0.105, 0.1)
+texture = ExtResource("21_heppl")
+
+[node name="SementeMilho" type="Sprite2D" parent="interagir/npc_loja/loja" unique_id=1583906417]
+position = Vector2(462, 264)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("20_q65e7")
+
+[node name="sementes_de_tomate" type="Label" parent="interagir/npc_loja/loja" unique_id=12350421]
+offset_left = 503.0
+offset_top = 185.0
+offset_right = 643.0
+offset_bottom = 212.0
+text = "Semente de tomate 
+ $10"
+label_settings = SubResource("LabelSettings_q65e7")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="sementes_de_milho" type="Label" parent="interagir/npc_loja/loja" unique_id=19458791]
+offset_left = 500.0
+offset_top = 251.0
+offset_right = 640.0
+offset_bottom = 284.0
+text = "Semente de milho     $15"
+label_settings = SubResource("LabelSettings_w2me6")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="tomate" type="Label" parent="interagir/npc_loja/loja" unique_id=1860883338]
+offset_left = 507.0
+offset_top = 385.0
+offset_right = 647.0
+offset_bottom = 418.0
+text = "Tomate
+$8"
+label_settings = SubResource("LabelSettings_q65e7")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="milho" type="Label" parent="interagir/npc_loja/loja" unique_id=80876640]
+offset_left = 504.0
+offset_top = 451.0
+offset_right = 644.0
+offset_bottom = 484.0
+text = "Milho
+$12"
+label_settings = SubResource("LabelSettings_w2me6")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="botao_compra_tomate" type="Button" parent="interagir/npc_loja/loja" unique_id=676100663]
+offset_left = 678.0
+offset_top = 179.0
+offset_right = 737.0
+offset_bottom = 214.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.90044075, 0.9134764, 0.2811167, 1)
+text = "BUY
+"
+
+[node name="botao_compra_milho" type="Button" parent="interagir/npc_loja/loja" unique_id=1901308268]
+offset_left = 679.0
+offset_top = 247.0
+offset_right = 738.0
+offset_bottom = 282.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.9559818, 0.8957535, 7.70092e-07, 1)
+text = "BUY"
+
+[node name="botao_fechar_loja" type="Button" parent="interagir/npc_loja/loja" unique_id=154061882]
+offset_left = 789.0
+offset_top = 85.0
+offset_right = 829.0
+offset_bottom = 126.26984
+mouse_default_cursor_shape = 2
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+text = "X"
+
+[node name="sprite_tomate" type="Sprite2D" parent="interagir/npc_loja/loja" unique_id=57127674]
+position = Vector2(462.5, 401.49698)
+scale = Vector2(3, 3.071)
+texture = ExtResource("21_q65e7")
+
+[node name="sprite_milho" type="Sprite2D" parent="interagir/npc_loja/loja" unique_id=92846591]
+position = Vector2(461.25, 472.2308)
+scale = Vector2(3.0384593, 3.0384593)
+texture = ExtResource("23_w2me6")
+
+[node name="botao_venda_tomate" type="Button" parent="interagir/npc_loja/loja" unique_id=827663194]
+offset_left = 679.0
+offset_top = 384.0
+offset_right = 738.0
+offset_bottom = 420.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.91764706, 0, 1)
+text = "SELL"
+
+[node name="botao_venda_milho" type="Button" parent="interagir/npc_loja/loja" unique_id=462426436]
+offset_left = 678.0
+offset_top = 454.0
+offset_right = 737.0
+offset_bottom = 490.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.91764706, 0, 1)
+text = "SELL"
+
+[node name="dentro_da_casa" parent="." unique_id=755065654 instance=ExtResource("13_e35e7")]
+position = Vector2(1526, 160)
+
+[node name="local_casa" type="RayCast2D" parent="dentro_da_casa" unique_id=348992813]
+position = Vector2(80, 143)
+
+[node name="camera_dentro_casa" type="Camera2D" parent="dentro_da_casa" unique_id=418723833]
+position = Vector2(78, 78)
+zoom = Vector2(4, 4)
+
+[node name="animais" type="Node" parent="." unique_id=1256126707]
+
+[node name="galinha" type="CharacterBody2D" parent="animais" unique_id=61360507]
+position = Vector2(480, 331)
+script = ExtResource("18_xwt5j")
+velocidade = 20
+
+[node name="anima_galinha" type="AnimatedSprite2D" parent="animais/galinha" unique_id=107955821]
+sprite_frames = SubResource("SpriteFrames_cdv7w")
+animation = &"andando"
+autoplay = "andando"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="animais/galinha" unique_id=1066303776]
+position = Vector2(8.538365e-06, 1.9999914)
+shape = SubResource("CapsuleShape2D_xwt5j")
+
+[node name="ovo" type="Area2D" parent="." unique_id=72455879]
+position = Vector2(481, 353)
+
+[node name="sprite_ovo" type="Sprite2D" parent="ovo" unique_id=1258543730]
+scale = Vector2(0.605, 0.605)
+texture = ExtResource("20_jeh0s")
+hframes = 4
+vframes = 2
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ovo" unique_id=1125160485]
+position = Vector2(3.0517578e-05, 0)
+scale = Vector2(0.57, 0.57)
+shape = SubResource("CapsuleShape2D_hqn3a")
+
+[node name="inventario_2" type="CanvasLayer" parent="." unique_id=1015969253]
+script = ExtResource("15_ou24g")
+
+[node name="fundo_inventario_2" type="AnimatedSprite2D" parent="inventario_2" unique_id=629340872]
+position = Vector2(576, 500)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_ou24g")
+animation = &"inventario"
+
+[node name="TextureRect" type="TextureRect" parent="inventario_2" unique_id=231669670]
+offset_left = 414.0
+offset_top = 408.0
+offset_right = 462.0
+offset_bottom = 456.0
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="inventario_2" unique_id=781969790]
+offset_left = 411.0
+offset_top = 442.0
+offset_right = 478.0
+offset_bottom = 468.0
+text = "1"
+label_settings = SubResource("LabelSettings_ou24g")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect2" type="TextureRect" parent="inventario_2" unique_id=1047346266]
+offset_left = 482.0
+offset_top = 408.0
+offset_right = 530.0
+offset_bottom = 456.0
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label2" type="Label" parent="inventario_2" unique_id=968709435]
+offset_left = 479.0
+offset_top = 442.0
+offset_right = 545.0
+offset_bottom = 468.0
+text = "1"
+label_settings = SubResource("LabelSettings_ou24g")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect3" type="TextureRect" parent="inventario_2" unique_id=2066261602]
+offset_left = 550.0
+offset_top = 408.0
+offset_right = 598.0
+offset_bottom = 456.0
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Label3" type="Label" parent="inventario_2" unique_id=199287023]
+offset_left = 547.0
+offset_top = 442.0
+offset_right = 608.0
+offset_bottom = 468.0
+text = "1"
+label_settings = SubResource("LabelSettings_ou24g")
+metadata/_edit_use_anchors_ = true
+
+[node name="pegar_algo" type="CanvasLayer" parent="." unique_id=230883524]
+
+[node name="balao_item" type="Sprite2D" parent="pegar_algo" unique_id=1209162019]
+position = Vector2(576, 150)
+scale = Vector2(1.5, 1.072)
+texture = ExtResource("18_hqn3a")
+
+[node name="item_pegado" type="Label" parent="pegar_algo" unique_id=645604302]
+offset_left = 500.0
+offset_top = 88.0
+offset_right = 887.0
+offset_bottom = 213.0
+text = "item que pegamos bla bla bla bla bla bla"
+label_settings = SubResource("LabelSettings_l6o74")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="pegar_algo" unique_id=956531302]
+offset_left = 328.0
+offset_top = 113.0
+offset_right = 414.7475
+offset_bottom = 189.0
+texture = ExtResource("21_ier2o")
+
+[node name="musica e sons" type="Node" parent="." unique_id=1682820914]
+
+[node name="tema_principal" type="AudioStreamPlayer2D" parent="musica e sons" unique_id=1856384607]
+stream = ExtResource("32_it4r8")
+volume_db = -10.0
+
+[connection signal="body_entered" from="itens_coletaveis/semente" to="itens_coletaveis/semente" method="_on_body_entered"]
+[connection signal="body_entered" from="itens_coletaveis/semente" to="inventario_2" method="_on_semente_body_entered"]
+[connection signal="body_exited" from="itens_coletaveis/semente" to="itens_coletaveis/semente" method="_on_body_exited"]
+[connection signal="body_entered" from="itens_coletaveis/semente_milho" to="itens_coletaveis/semente_milho" method="_on_body_entered"]
+[connection signal="body_entered" from="itens_coletaveis/semente_milho" to="inventario_2" method="_on_semente_milho_body_entered"]
+[connection signal="body_exited" from="itens_coletaveis/semente_milho" to="itens_coletaveis/semente_milho" method="_on_body_exited"]
+[connection signal="body_entered" from="area_de_plantio/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="area_de_plantio/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="interagir/placa" to="interagir" method="_on_placa_body_entered"]
+[connection signal="body_exited" from="interagir/placa" to="interagir" method="_on_placa_body_exited"]
+[connection signal="body_entered" from="interagir/caixa_correio" to="interagir" method="_on_caixa_correio_body_entered"]
+[connection signal="body_exited" from="interagir/caixa_correio" to="interagir" method="_on_caixa_correio_body_exited"]
+[connection signal="body_entered" from="interagir/porta_casa" to="interagir" method="_on_porta_casa_body_entered"]
+[connection signal="body_exited" from="interagir/porta_saindo_casa" to="interagir" method="_on_porta_saindo_casa_body_exited"]
+[connection signal="body_entered" from="interagir/bau_simples" to="interagir" method="_on_bau_simples_body_entered"]
+[connection signal="body_exited" from="interagir/bau_simples" to="interagir" method="_on_bau_simples_body_exited"]
+[connection signal="body_entered" from="interagir/chave_casa" to="interagir" method="_on_chave_casa_body_entered"]
+[connection signal="body_exited" from="interagir/chave_casa" to="interagir" method="_on_chave_casa_body_exited"]
+[connection signal="body_entered" from="interagir/chave_bau" to="interagir" method="_on_chave_bau_body_entered"]
+[connection signal="body_exited" from="interagir/chave_bau" to="interagir" method="_on_chave_bau_body_exited"]
+[connection signal="body_entered" from="interagir/npc_loja" to="interagir" method="_on_npc_loja_body_entered"]
+[connection signal="body_exited" from="interagir/npc_loja" to="interagir" method="_on_npc_loja_body_exited"]
+[connection signal="pressed" from="interagir/npc_loja/loja/botao_compra_tomate" to="interagir" method="_on_botao_compra_tomate_pressed"]
+[connection signal="pressed" from="interagir/npc_loja/loja/botao_compra_milho" to="interagir" method="_on_botao_compra_milho_pressed"]
+[connection signal="pressed" from="interagir/npc_loja/loja/botao_fechar_loja" to="interagir" method="_on_botao_fechar_loja_pressed"]
+[connection signal="pressed" from="interagir/npc_loja/loja/botao_venda_tomate" to="interagir" method="_on_botao_venda_tomate_pressed"]
+[connection signal="pressed" from="interagir/npc_loja/loja/botao_venda_milho" to="interagir" method="_on_botao_venda_milho_pressed"]
+[connection signal="body_exited" from="ovo" to="interagir" method="_on_ovo_body_exited"]

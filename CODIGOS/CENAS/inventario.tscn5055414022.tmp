@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dgvq2nwqsvars"]
+
+[ext_resource type="Texture2D" uid="uid://bn657ify0ejac" path="res://IMAGENS/ui_inventario.png" id="1_bn3b4"]
+[ext_resource type="Script" uid="uid://dhhipbv0jbh45" path="res://CODIGOS/inventario.gd" id="1_o48xd"]
+[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/Crop_Spritesheet.png" id="3_wo68k"]
+[ext_resource type="FontFile" uid="uid://b0f02va2ecknw" path="res://FONTE/Minecraft.ttf" id="4_wo68k"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wo68k"]
+font = ExtResource("4_wo68k")
+
+[node name="inventario" type="Node2D" unique_id=1712879868]
+script = ExtResource("1_o48xd")
+
+[node name="UiInventario" type="Sprite2D" parent="." unique_id=1634932431]
+position = Vector2(576, 499.99997)
+scale = Vector2(3.7794127, 3.7794123)
+texture = ExtResource("1_bn3b4")
+
+[node name="tomate" type="Sprite2D" parent="." unique_id=1884154715]
+position = Vector2(510, 436)
+scale = Vector2(3.78, 3.78)
+texture = ExtResource("3_wo68k")
+hframes = 12
+vframes = 10
+frame = 24
+
+[node name="qtd_tomate" type="Label" parent="tomate" unique_id=1268194540]
+offset_left = -1.058197
+offset_top = 3.7037048
+offset_right = 25.941803
+offset_bottom = 19.703705
+theme_override_font_sizes/font_size = 7
+text = "999"
+label_settings = SubResource("LabelSettings_wo68k")
+
+[node name="milho" type="Sprite2D" parent="." unique_id=1047890988]
+position = Vector2(639, 436)
+scale = Vector2(3.78, 3.78)
+texture = ExtResource("3_wo68k")
+hframes = 12
+vframes = 10
+frame = 108
+
+[node name="qtd_milho" type="Label" parent="milho" unique_id=241403974]
+offset_left = -1.058197
+offset_top = 3.7037048
+offset_right = 25.941803
+offset_bottom = 19.703705
+theme_override_font_sizes/font_size = 7
+text = "999"
+label_settings = SubResource("LabelSettings_wo68k")
+
+[node name="semente_tomate" type="Sprite2D" parent="." unique_id=685111853]
+position = Vector2(446, 435)
+scale = Vector2(3.78, 3.78)
+texture = ExtResource("3_wo68k")
+hframes = 12
+vframes = 10
+frame = 29
+
+[node name="qtd_semente_tomate" type="Label" parent="semente_tomate" unique_id=970741251]
+offset_left = -1.058197
+offset_top = 3.968254
+offset_right = 25.941803
+offset_bottom = 19.968254
+theme_override_font_sizes/font_size = 7
+text = "999"
+label_settings = SubResource("LabelSettings_wo68k")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="semente_milho" type="Sprite2D" parent="." unique_id=735517109]
+position = Vector2(575, 435)
+scale = Vector2(3.78, 3.78)
+texture = ExtResource("3_wo68k")
+hframes = 12
+vframes = 10
+frame = 113
+
+[node name="qtd_semente_milho" type="Label" parent="semente_milho" unique_id=898766727]
+offset_left = -1.3227539
+offset_top = 3.968254
+offset_right = 25.677246
+offset_bottom = 19.968254
+theme_override_font_sizes/font_size = 7
+text = "999"
+label_settings = SubResource("LabelSettings_wo68k")

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://v83msl33q34g"]
+
+[ext_resource type="Script" uid="uid://oyl0nq8ybtut" path="res://CODIGOS/milho.gd" id="1_bnkp6"]
+[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/SEMENTES/Crop_Spritesheet.png" id="1_p0d0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnkp6"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st6gb"]
+atlas = ExtResource("1_p0d0m")
+region = Rect2(80, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wri2"]
+atlas = ExtResource("1_p0d0m")
+region = Rect2(64, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv06j"]
+atlas = ExtResource("1_p0d0m")
+region = Rect2(48, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2xqd"]
+atlas = ExtResource("1_p0d0m")
+region = Rect2(32, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slukv"]
+atlas = ExtResource("1_p0d0m")
+region = Rect2(16, 144, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsgyd"]
+atlas = ExtResource("1_p0d0m")
+region = Rect2(0, 144, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wklh3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_st6gb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wri2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv06j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2xqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slukv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsgyd")
+}],
+"loop": true,
+"name": &"milho",
+"speed": 5.0
+}]
+
+[node name="milho" type="Area2D" unique_id=300131421]
+script = ExtResource("1_bnkp6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368276415]
+shape = SubResource("RectangleShape2D_bnkp6")
+
+[node name="milho" type="AnimatedSprite2D" parent="." unique_id=1088793503]
+sprite_frames = SubResource("SpriteFrames_wklh3")
+animation = &"milho"
+frame_progress = 0.5489822
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

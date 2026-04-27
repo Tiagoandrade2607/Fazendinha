@@ -103,9 +103,10 @@ func _input(event: InputEvent) -> void:
 		bau_aberto = true
 		Textos.item_que_pegou = "pegou 10 moedas"
 		Textos.item_atual = "dinheiro"
-		
+		Dados.dinheiro +=10
+		$npc_loja/loja/mostra_dinheiro.text=str(Dados.dinheiro)
 		$"../Personagem/interacao".visible = false
-		
+		chave_do_bau = false
 		pegando_item()
 		
 #INTERAÇÃO PEGANDO CHAVE DO BAU
@@ -163,7 +164,7 @@ func _on_porta_saindo_casa_body_exited(body: Node2D) -> void:
 		$"../Personagem".position = $"../cenario/local_fora_casa".global_position
 		$"../Personagem/Camera2D".make_current()
 		
-#PEGANDO CHAVE DA CASA "QUE É SÓ PASSAR PERTO NÃO TEM QUE INTERAGIR COM NADA, SE QUISER TEM QUE COLOCAR NO INPUT"
+#PERTO CHAVE DA CASA
 func _on_chave_casa_body_entered(body: Node2D) -> void:
 	if body.is_in_group("personagem"):
 		perto_da_chave_casa = true
@@ -179,12 +180,9 @@ func _on_chave_casa_body_exited(body: Node2D) -> void:
 		
 #PERTO DO BAU
 func _on_bau_simples_body_entered(body: Node2D) -> void:
-
 	if body.is_in_group("personagem") and chave_do_bau == true:
 		perto_do_bau = true
-		chave_do_bau = false
-		Dados.dinheiro +=10
-		$npc_loja/loja/mostra_dinheiro.text=str(Dados.dinheiro)
+		$"../Personagem/interacao".visible = true
 		
 #SAINDO DO BAU
 func _on_bau_simples_body_exited(body: Node2D) -> void:
@@ -194,12 +192,12 @@ func _on_bau_simples_body_exited(body: Node2D) -> void:
 		if bau_aberto == true:
 			$bau_simples/anima_bau.play_backwards("bau")
 			bau_aberto = false
-
+		$"../Personagem/interacao".visible = false
+		
 #PERTO DA CHAVE DO BAU
 func _on_chave_bau_body_entered(body: Node2D) -> void:
 	if body.is_in_group("personagem"):
 		perto_da_chave_bau = true
-		# Liga a animação e mostra o balão
 		$"../Personagem/interacao".play()
 		$"../Personagem/interacao".visible = true
 		
@@ -207,7 +205,6 @@ func _on_chave_bau_body_entered(body: Node2D) -> void:
 func _on_chave_bau_body_exited(body: Node2D) -> void:
 	if body.is_in_group("personagem"):
 		perto_da_chave_bau = false
-		# Esconde o balão ao sair
 		$"../Personagem/interacao".visible = false
 		
 #OVO "SÓ PASSAR POR CIMA"
@@ -229,13 +226,15 @@ func _on_npc_loja_body_entered(body: Node2D) -> void:
 	
 		if body.is_in_group("personagem"):
 			perto_npc_loja = true
+			$"../Personagem/interacao".visible = true
 
-
-#func _on_npc_loja_body_exited(body: Node2D) -> void:
+#SAINDO DE PERTO NPC DA LOJA
+func _on_npc_loja_body_exited(body: Node2D) -> void:
 	
-		#if body.is_in_group("personagem"):
-			#$npc_loja/loja.visible = false
-			#perto_npc_loja = false 
+		if body.is_in_group("personagem"):
+			perto_npc_loja = true
+			$"../Personagem/interacao".visible = false
+			$npc_loja/loja.visible = false
 			
 #BOTAO DE COMPRAR TOMATE NO NPC
 func _on_botao_compra_tomate_pressed() -> void:

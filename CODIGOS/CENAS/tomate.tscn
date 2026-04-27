@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://mefgkqt5ijkx"]
+
+[ext_resource type="Texture2D" uid="uid://duun1tdlf5nou" path="res://IMAGENS/SEMENTES/Crop_Spritesheet.png" id="1_x6wvc"]
+[ext_resource type="Script" uid="uid://dw83l5ljya8u7" path="res://CODIGOS/tomate.gd" id="2_4vtdm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4vtdm"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8vgk"]
+atlas = ExtResource("1_x6wvc")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y52eg"]
+atlas = ExtResource("1_x6wvc")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4kbc"]
+atlas = ExtResource("1_x6wvc")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ub6t"]
+atlas = ExtResource("1_x6wvc")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iji5d"]
+atlas = ExtResource("1_x6wvc")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux21i"]
+atlas = ExtResource("1_x6wvc")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5722k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8vgk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y52eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4kbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ub6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iji5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux21i")
+}],
+"loop": true,
+"name": &"tomate",
+"speed": 5.0
+}]
+
+[node name="tomate" type="Area2D" unique_id=1416653303]
+script = ExtResource("2_4vtdm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1185055437]
+shape = SubResource("RectangleShape2D_4vtdm")
+
+[node name="tomate" type="AnimatedSprite2D" parent="." unique_id=1573029281]
+sprite_frames = SubResource("SpriteFrames_5722k")
+animation = &"tomate"
+frame_progress = 0.5790397
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
