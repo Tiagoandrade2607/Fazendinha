@@ -7,6 +7,7 @@ var bau_aberto: bool = false
 var em_dialogo: bool = false 
 var pegou_algo: bool = false
 var item_que_pegou:String = "pegou chave da casa"
+var lendo_mensagem_inicial: bool = true
 
 @onready var label : Label = $"../segura_info/dialogos"
 @onready var painel_dialogo = $"../segura_info/Dialogo" 
@@ -19,12 +20,18 @@ var perto_npc_loja: bool = false
 var perto_caixa_correio: bool = false
 
 func _ready() -> void:
-	
+	#MENSAGEM INICIAL DE JOGO
+	em_dialogo = true
+	Dados.interagindo = true
+	painel_dialogo.show()
+	label.show()
+	label.text = "Vá para a caixa de correio, você tem uma mensagem importante!"
+	#INICIAR O JOGO DEIXANDO INVISIVEL ALGUMAS COISAS E FRAMES 0
 	$bau_simples/anima_bau.frame = 0
 	$npc_loja/loja.visible = false
 	$"../pegar_algo".visible = false
 	
-#PEGAR ITEM
+#PEGAR ITEM E SEUS ICONES POR ENQUANTO DINHEIRO, OVO E CHAVES
 func pegando_item():
 	var itens_icone ={
 		"dinheiro":load("res://IMAGENS/MERCADO/coin.png"),
@@ -33,6 +40,7 @@ func pegando_item():
 		"pegou_ovo":load("res://IMAGENS/ANIMAIS/ovo.png")
 	}
 	
+	#MOSTRA O ICONE DO ITME QUE PEGUEI
 	if Textos.item_atual in itens_icone:
 		$"../pegar_algo/TextureRect".texture= itens_icone[Textos.item_atual]
 	
@@ -43,8 +51,16 @@ func pegando_item():
 
 func _input(event: InputEvent) -> void:
 	
+#FECHAR A MENSAGEM INICIAL
+	if Input.is_action_just_released("interagir") and lendo_mensagem_inicial == true:
+		lendo_mensagem_inicial = false
+		em_dialogo = false
+		Dados.interagindo = false
+		painel_dialogo.hide()
+		label.hide()
+		return
 #INTERAÇÃO CAIXA DE CORREIO
-	if Input.is_action_just_released("ui_accept") and perto_caixa_correio == true:
+	if Input.is_action_just_released("interagir") and perto_caixa_correio == true:
 		
 		if em_dialogo == false:
 			em_dialogo = true
@@ -73,7 +89,7 @@ func _input(event: InputEvent) -> void:
 				$"../Personagem/interacao".play()
 				
 #INTERAÇÃO PLACA
-	if Input.is_action_just_released("ui_accept") and perto_da_placa == true:
+	if Input.is_action_just_released("interagir") and perto_da_placa == true:
 		
 		if em_dialogo == false:
 			em_dialogo = true
@@ -122,10 +138,32 @@ func _input(event: InputEvent) -> void:
 		$chave_bau.queue_free()
 		
 #INTERAÇÃO NPC LOJA
-	if Input.is_action_just_released("interagir") and perto_npc_loja == true:
-		$npc_loja/loja.visible = true
-		$npc_loja/loja/mostra_dinheiro.text=str(Dados.dinheiro)
+	if Input.is_action_just_released("interagir") and perto_npc_loja == true and $npc_loja/loja.visible == false:
 		
+		if em_dialogo == false:
+			em_dialogo = true
+			Dados.interagindo = true
+			
+			$"../Personagem/interacao".visible = false
+			painel_dialogo.visible = true
+			label.visible = true
+			
+			indice = 0
+			label.text = Textos.dialogos_npc[indice] 
+			
+		else:
+			if indice < Textos.dialogos_npc.size() - 1:
+				indice += 1
+				label.text = Textos.dialogos_npc[indice]
+			else:
+				
+				em_dialogo = false
+				painel_dialogo.visible = false
+				label.visible = false
+				
+				$npc_loja/loja.visible = true
+				$npc_loja/loja/mostra_dinheiro.text = str(Dados.dinheiro)
+				
 #INTERAÇÃO PEGANDO CHAVE DA CASA
 	if Input.is_action_just_released("interagir") and perto_da_chave_casa == true:
 		chave_da_casa = true
@@ -232,7 +270,7 @@ func _on_npc_loja_body_entered(body: Node2D) -> void:
 func _on_npc_loja_body_exited(body: Node2D) -> void:
 	
 		if body.is_in_group("personagem"):
-			perto_npc_loja = true
+			perto_npc_loja = false
 			$"../Personagem/interacao".visible = false
 			$npc_loja/loja.visible = false
 			
@@ -258,6 +296,7 @@ func _on_botao_compra_milho_pressed() -> void:
 func _on_botao_fechar_loja_pressed() -> void:
 	$npc_loja/loja.visible = false
 	perto_npc_loja = false
+	Dados.interagindo = false
 
 #BOTAO DE VENDA TOMATE NO NPC
 func _on_botao_venda_tomate_pressed() -> void:
@@ -279,6 +318,7 @@ func _on_caixa_correio_body_entered(body: Node2D) -> void:
 		perto_caixa_correio = true
 		$"../Personagem/interacao".play()
 		$"../Personagem/interacao".visible = true
+		
 #SAINDO CAIXA DE CORRERIO
 func _on_caixa_correio_body_exited(body: Node2D) -> void:
 	if body.is_in_group("personagem"):

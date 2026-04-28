@@ -3,7 +3,7 @@ extends CharacterBody2D
 @export var velocidade: int=50
 var direcao :int=1
 
-
+#MOVIMENTAÇÃO PORCA DA GALINHA
 func _physics_process(delta: float) -> void:
 	velocity.x = direcao*velocidade
 	move_and_slide()

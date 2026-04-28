@@ -405,7 +405,7 @@ frame_progress = 0.64529926
 [node name="itens_coletaveis" type="Node" parent="." unique_id=1760339808]
 
 [node name="semente" type="Area2D" parent="itens_coletaveis" unique_id=759325475]
-position = Vector2(283, 324)
+position = Vector2(266, 325)
 script = ExtResource("3_aediv")
 
 [node name="Sprite2D" type="Sprite2D" parent="itens_coletaveis/semente" unique_id=1558926184]

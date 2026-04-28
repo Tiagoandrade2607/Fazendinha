@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+#INVENTARIO SECUNDARIO TESTE
+
 var itens:= ["","",""]
 var qtd:= [0,0,0]
 var max_por_slot:int = 5
@@ -7,14 +9,17 @@ var icones = {
 	"milho":preload("res://IMAGENS/SEMENTES/semente_milho.png"),
 	"tomate":preload("res://IMAGENS/SEMENTES/semente_tomate.png")
 }
+
 func  _ready() -> void:
 	atualizar_ui()
 	hide()
-	
+
+#BOTAO TAB PARA DEIXAR VISIVEL O INVETARIO 2
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_released("inventario_2"):
 		visible = not$".".visible
-
+		
+#LABELS PARA ATUALIZAÇÕ DE ICONES E TEXTURAS
 func atualizar_ui():
 	$Label.text = texto_slot(0)
 	$Label2.text = texto_slot(1)
@@ -35,15 +40,12 @@ func atualizar_icone(slot:TextureRect,i:int):
 	else:
 		if itens[i] in icones:
 			slot.texture = icones[itens[i]]
-			
-			# --- FORÇANDO O TAMANHO PELO CÓDIGO ---
-			# 1. Manda o nó ignorar o tamanho original gigante da imagem
+			#DEIXANDO MAIS REFINADO E TAL
+			#----------------------------------------
 			slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			
-			# 2. Mantém a proporção e centraliza
+		
 			slot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			
-			# 3. Trava o tamanho exato do quadrado (Ajuste o 40, 40 para o tamanho do seu quadradinho)
 			slot.custom_minimum_size = Vector2(40, 40)
 			slot.size = Vector2(40, 40)
 			# ---------------------------------------
@@ -67,9 +69,9 @@ func coletar_item (nome_item:String):
 			return
 	print("inventario cheio")
 
-
+#QUANDO O CORPO ESTÁ PERTO DO LOCAL ATIVA A FUNÇÃO COLETAR_ITEM
 func _on_semente_body_entered(body: Node2D) -> void:
 	coletar_item("tomate")
-
+#QUANDO O CORPO ESTÁ PERTO DO LOCAL ATIVA A FUNÇÃO COLETAR_ITEM
 func _on_semente_milho_body_entered(body: Node2D) -> void:
 	coletar_item("milho")
